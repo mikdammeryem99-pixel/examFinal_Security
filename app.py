@@ -18,11 +18,11 @@ def login():
 @app.route("/ping")
 def ping():
     host = request.args.get("host", "localhost")
-    # Injection de commande (shell=True)
+
     result = subprocess.check_output(
-        f"ping -c 1 {host}",
-        shell=True
-        )
+        ["ping", "-c", "1", host],
+        shell=False
+    )
     return result
 @app.route("/hello")
 def hello():
